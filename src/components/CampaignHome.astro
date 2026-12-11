@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../lib/site-path";
 import { getImage, Image } from "astro:assets";
 import arrivalArt from "../assets/divine-screening-arrival.png";
 import bookCover from "../assets/divine-book-cover.png";
@@ -63,14 +64,14 @@ const hero = await getImage({
     <h2 id="characters-title">Alma &amp; Rosette</h2>
     <div class="character-pair">
       <article>
-        <a href="/archive/#alma" class="character-image-link" aria-label="Explore Alma’s character profile">
+        <a href={sitePath("/archive/#alma")} class="character-image-link" aria-label="Explore Alma’s character profile">
           <Image src={almaArt} alt="AI-assisted campaign portrait of Alma looking to his right at night." widths={[320, 480, 700, 960]} sizes="(min-width: 60rem) 27rem, 45vw" quality={83} loading="lazy" />
           <h3>Alma</h3>
         </a>
         <p>He breaks his restraints and escapes into the Louisiana swamps.</p>
       </article>
       <article>
-        <a href="/archive/#rosette" class="character-image-link" aria-label="Explore Rosette’s character profile">
+        <a href={sitePath("/archive/#rosette")} class="character-image-link" aria-label="Explore Rosette’s character profile">
           <Image src={rosetteArt} alt="AI-assisted campaign portrait of Rosette with reddish-brown curls looking offscreen." widths={[320, 480, 700, 960]} sizes="(min-width: 60rem) 27rem, 45vw" quality={83} loading="lazy" />
           <h3>Rosette</h3>
         </a>
@@ -79,7 +80,7 @@ const hero = await getImage({
     </div>
     <div class="character-paths">
       <span>AI-assisted campaign artwork</span>
-      <a class="screening-link" href="/archive/">Explore the story archive</a>
+      <a class="screening-link" href={sitePath("/archive/")}>Explore the story archive</a>
     </div>
   </section>
 
@@ -104,8 +105,8 @@ const hero = await getImage({
         <div><dt>Edition</dt><dd>Signed paperback</dd></div>
         <div><dt>ISBN-13</dt><dd>979-8783568688</dd></div>
       </dl>
-      <a class="screening-play" href="/shop/#divine-intervention-we-collide">Get a signed copy</a>
-      <a class="screening-link book-shop-link" href="/shop/">Explore official merchandise</a>
+      <a class="screening-play" href={sitePath("/shop/#divine-intervention-we-collide")}>Get a signed copy</a>
+      <a class="screening-link book-shop-link" href={sitePath("/shop/")}>Explore official merchandise</a>
     </div>
   </section>
 

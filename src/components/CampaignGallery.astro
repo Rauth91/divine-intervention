@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../lib/site-path";
 import { Image } from "astro:assets";
 import woodsArt from "../assets/divine-screening-woods.png";
 import fieldArt from "../assets/divine-screening-field.png";
@@ -17,7 +18,7 @@ const stills = [
 <section id="gallery" class="shell screening-gallery" aria-labelledby="gallery-title">
   <header class="screening-gallery-heading">
     <h2 id="gallery-title">Clips &amp; stills</h2>
-    <a class="screening-link" href="/production/#chatsworth">The Chatsworth scene</a>
+    <a class="screening-link" href={sitePath("/production/#chatsworth")}>The Chatsworth scene</a>
   </header>
 
   <div class="campaign-clips">
@@ -68,7 +69,7 @@ const stills = [
   </div>
   </details>
 
-  <a id="location" class="screening-link screening-production-link" href="/production/">Behind the series</a>
+  <a id="location" class="screening-link screening-production-link" href={sitePath("/production/")}>Behind the series</a>
 </section>
 
 <script>

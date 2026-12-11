@@ -1,15 +1,20 @@
 ---
+import { sitePath } from "../lib/site-path";
 import CampaignLayout from "../components/CampaignLayout.astro";
 import catalog from "../content/shop-catalog.json";
 import "../styles/shop.css";
 
+const bookSrcset = [480, 640, 720].map((width) => {
+  const filename = width === 720 ? "divine-intervention-we-collide.webp" : `divine-intervention-we-collide-${width}.webp`;
+  return `${sitePath(`/shop/${filename}`)} ${width}w`;
+}).join(", ");
 const title = "The Shop | Divine Intervention: We Collide";
 const description = "The signed We Collide paperback and official Divine Collide merchandise.";
 const format = (amount: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
 ---
 
 <CampaignLayout {title} {description} page="shop">
-  <link slot="head" rel="preload" as="image" imagesrcset="/shop/divine-intervention-we-collide-480.webp 480w, /shop/divine-intervention-we-collide-640.webp 640w, /shop/divine-intervention-we-collide.webp 720w" imagesizes="(min-width: 43rem) 24rem, 90vw" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" imagesrcset={bookSrcset} imagesizes="(min-width: 43rem) 24rem, 90vw" fetchpriority="high" />
   <section class="shell screening-interior shop-page" aria-labelledby="shop-title">
     <header class="screening-interior-heading shop-heading">
       <div><h1 id="shop-title">The shop</h1><p>The signed novel and official Divine Collide merchandise.</p></div>
@@ -20,7 +25,7 @@ const format = (amount: number) => new Intl.NumberFormat("en-US", { style: "curr
     <div class="shop-inventory">
       {catalog.map((product, i) => (
         <article id={product.handle} class:list={["shop-product", { "shop-featured": i === 0 }]} data-shop-product={product.handle}>
-          <img class="shop-product-image" src={product.image} srcset={i === 0 ? "/shop/divine-intervention-we-collide-480.webp 480w, /shop/divine-intervention-we-collide-640.webp 640w, /shop/divine-intervention-we-collide.webp 720w" : undefined} sizes={i === 0 ? "(min-width: 43rem) 24rem, 90vw" : undefined} alt={product.title} width={product.width} height={product.height} loading={i === 0 ? "eager" : "lazy"} decoding={i === 0 ? "sync" : "async"} fetchpriority={i === 0 ? "high" : "low"} />
+          <img class="shop-product-image" src={sitePath(product.image)} srcset={i === 0 ? bookSrcset : undefined} sizes={i === 0 ? "(min-width: 43rem) 24rem, 90vw" : undefined} alt={product.title} width={product.width} height={product.height} loading={i === 0 ? "eager" : "lazy"} decoding={i === 0 ? "sync" : "async"} fetchpriority={i === 0 ? "high" : "low"} />
           <div class="shop-product-info">
             {i === 0 && <span class="shop-edition">Signed paperback</span>}
             <h2>{product.title}</h2>

@@ -4,7 +4,7 @@ The cinematic campaign website for *Divine Intervention: We Collide*, created by
 
 ## Website review
 
-[Open the campaign preview](https://divine-intervention-film.merryfly132.chatgpt.site/). The current preview requires authorized access through ChatGPT.
+[Open the public client review website](https://rauth91.github.io/divine-intervention/). The original [ChatGPT review site](https://divine-intervention-film.merryfly132.chatgpt.site/) remains separate.
 
 - Home — cinematic opening, time crossing, characters, media, and the signed novel.
 - `/archive/` — the story timeline, MAGTA, and character profiles.
@@ -32,3 +32,13 @@ This project uses Astro with static HTML output, Tailwind CSS and native browser
 The long-term public home is `https://divinecollide.com/`. The planned migration adapts this design into an editable Shopify Online Store 2.0 theme, keeping the existing Shopify catalog, inventory and checkout in use. The current Astro preview is a separate review environment.
 
 Out of the Triangle Productions remains the studio's website and production directory. Once the campaign is published to the existing Shopify domain, its Divine Intervention production listing can link to that domain. The film campaign can link back to the approved studio website from its production page. Each site can retain its own visual identity while sharing approved production information, official credits, and a single commerce backend.
+
+## Public review deployment
+
+GitHub Pages serves the tested static output from the `gh-pages` branch at `https://rauth91.github.io/divine-intervention/`. The `main` branch holds editable source. To build for this review URL, run:
+
+```sh
+SITE_BASE=/divine-intervention npm run build
+```
+
+Publish the generated `dist/` contents to the `gh-pages` branch with a `.nojekyll` file. The ordinary root-domain build remains `npm run build`. The review site is marked noindex; it is not a production domain cutover.

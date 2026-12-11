@@ -1,0 +1,9 @@
+---
+interface Props { subtitle?: boolean; }
+const { subtitle = false } = Astro.props;
+---
+
+<span class="series-wordmark">
+  <span class="wordmark-title"><span>Divine</span> <span><span class="wordmark-cut">I</span>ntervention</span></span>
+  {subtitle && <><span class="sr-only">:</span><span class="wordmark-subtitle">We Collide</span></>}
+</span>

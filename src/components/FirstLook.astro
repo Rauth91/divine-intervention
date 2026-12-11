@@ -1,0 +1,84 @@
+---
+import reelFrame from "../assets/divine-reel-blue.jpg";
+import { reelVideo } from "../content/production";
+---
+
+<dialog id="reel-dialog" class="reel-dialog" aria-labelledby="reel-dialog-title">
+  <div class="viewer-heading">
+    <h2 id="reel-dialog-title">Divine Intervention <span id="reel-label">First look</span></h2>
+    <form method="dialog">
+      <button class="viewer-close" type="submit" autofocus>Close</button>
+    </form>
+  </div>
+  <video
+    id="reel-player"
+    src={reelVideo}
+    data-poster={reelFrame.src}
+    width="640"
+    height="360"
+    controls
+    playsinline
+    preload="none"
+    aria-label="Divine Intervention production reel"
+  >
+    <a href={reelVideo}>Open the video file</a>
+  </video>
+  <p class="reel-source">
+    <span id="reel-status" role="status"></span>
+    <span id="teaser-description" class="teaser-description" hidden>
+      A sunlit lane of live oaks gives way to Alma in blue light. Two figures run through the woods. Blue fills the frame. Rosette and Alma appear outside at dusk.
+    </span>
+    <a id="reel-source-link" class="screening-link" href={reelVideo}>Open the video file</a>
+  </p>
+</dialog>
+
+<script>
+  const actions = document.querySelectorAll<HTMLAnchorElement>("[data-play-reel]");
+  const viewer = document.querySelector<HTMLDialogElement>("#reel-dialog");
+  const reel = document.querySelector<HTMLVideoElement>("#reel-player");
+  const status = document.querySelector<HTMLElement>("#reel-status");
+  const label = document.querySelector<HTMLElement>("#reel-label");
+  const source = document.querySelector<HTMLAnchorElement>("#reel-source-link");
+  const description = document.querySelector<HTMLElement>("#teaser-description");
+
+  if (viewer && reel && status && label && source && description && typeof viewer.showModal === "function") {
+    const firstLookPoster = reel.dataset.poster;
+    const reportError = () => {
+      if (viewer.open) status.textContent = "The video couldn’t load here.";
+    };
+
+    actions.forEach((action) => {
+      action.setAttribute("aria-haspopup", "dialog");
+      action.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        const isTeaser = action.dataset.playReel === "teaser";
+        const videoUrl = action.href;
+        label.textContent = isTeaser ? "Teaser" : "First look";
+        source.href = videoUrl;
+        description.hidden = !isTeaser;
+        reel.setAttribute("aria-label", isTeaser ? "Divine Intervention silent teaser" : "Divine Intervention production reel");
+        status.textContent = "";
+
+        if (isTeaser) reel.removeAttribute("poster");
+        else if (firstLookPoster) reel.poster = firstLookPoster;
+        if (reel.src !== videoUrl) reel.src = videoUrl;
+
+        viewer.showModal();
+        event.preventDefault();
+        void reel.play().catch(() => {
+          if (reel.error) reportError();
+        });
+      });
+    });
+
+    viewer.addEventListener("close", () => {
+      reel.pause();
+    });
+
+    reel.addEventListener("error", reportError);
+    reel.addEventListener("playing", () => {
+      status.textContent = "";
+    });
+  }
+</script>

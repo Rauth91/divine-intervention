@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import woodsArt from "../assets/divine-screening-woods.png";
+import fieldArt from "../assets/divine-screening-field.png";
+---
+
+<div id="crossing" class="time-crossing" data-crossing>
+  <div id="arrival" class="crossing-stage">
+    <div class="crossing-scenes">
+      <figure class="crossing-scene crossing-past">
+        <Image src={woodsArt} alt="Alma and Rosette flee down a misty lane of Louisiana live oaks." widths={[480, 768, 1280, 1922]} sizes="(min-width: 84rem) 84rem, (min-width: 53rem) 100vw, (min-width: 43rem) 143vw, 206vw" quality={81} loading="lazy" fetchpriority="low" />
+        <figcaption><strong>1836</strong><span>Louisiana woods</span></figcaption>
+      </figure>
+      <figure class="crossing-scene crossing-present">
+        <Image src={fieldArt} alt="Alma and Rosette stand at midfield beneath the floodlights of a present-day football field." widths={[480, 768, 1280, 1922]} sizes="(min-width: 84rem) 84rem, (min-width: 53rem) 100vw, (min-width: 43rem) 143vw, 206vw" quality={81} loading="lazy" fetchpriority="low" />
+        <figcaption><strong>Present day</strong><span>Baton Rouge, Louisiana</span></figcaption>
+      </figure>
+    </div>
+    <div class="crossing-meta">
+      <span>AI-assisted campaign artwork</span>
+      <span class="crossing-hint">Scroll to cross time</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const crossing = document.querySelector<HTMLElement>("[data-crossing]");
+  const stage = crossing?.querySelector<HTMLElement>(".crossing-stage");
+
+  if (crossing && stage) {
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      if (!motion.matches) return;
+
+      const start = Number.parseFloat(getComputedStyle(stage).top) || 0;
+      const distance = crossing.offsetHeight - stage.offsetHeight;
+      const position = Math.max(0, Math.min(1, (start - crossing.getBoundingClientRect().top) / Math.max(1, distance)));
+      const reveal = Math.max(0, Math.min(1, (position - 0.2) / 0.56));
+      crossing.style.setProperty("--crossing-reveal", String(reveal * reveal * (3 - 2 * reveal)));
+      crossing.toggleAttribute("data-present", reveal >= 0.5);
+      crossing.toggleAttribute("data-crossed", position >= 0.76);
+    };
+
+    const schedule = () => {
+      if (motion.matches && !frame) frame = requestAnimationFrame(update);
+    };
+
+    const configure = () => {
+      crossing.toggleAttribute("data-animated", motion.matches);
+      if (motion.matches) schedule();
+      else crossing.style.removeProperty("--crossing-reveal");
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    motion.addEventListener("change", configure);
+    configure();
+  }
+</script>

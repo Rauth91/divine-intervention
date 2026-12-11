@@ -1,0 +1,98 @@
+---
+import { Image } from "astro:assets";
+import duskArt from "../assets/divine-screening-dusk.png";
+import fieldArt from "../assets/divine-screening-field.png";
+import almaArt from "../assets/divine-alma-portrait.png";
+import rosetteArt from "../assets/divine-rosette-portrait.png";
+import CampaignLayout from "../components/CampaignLayout.astro";
+
+const title = "The Archive | Divine Intervention: We Collide";
+const description = "Explore Alma and Rosette’s escape, the collision that carried them across time, and the ancient force known as MAGTA.";
+const entries = [
+  { id: "timeline", label: "1836 to 2026" },
+  { id: "collision", label: "The collision" },
+  { id: "magta", label: "MAGTA" },
+  { id: "alma", label: "Alma" },
+  { id: "rosette", label: "Rosette" },
+  { id: "sebastian", label: "Sebastian Carter" },
+];
+---
+
+<CampaignLayout {title} {description} page="archive">
+  <article class="shell screening-interior story-archive" aria-labelledby="archive-title">
+    <header class="screening-interior-heading">
+      <h1 id="archive-title">The archive</h1>
+      <p>The people, events, and forces in the world of <cite>Divine Intervention: We Collide</cite>.</p>
+      <nav class="archive-index" aria-label="Archive entries">
+        <ul>
+          {entries.map(({ id, label }) => <li><a class="screening-link" href={`#${id}`}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+
+    <section id="timeline" class="archive-timeline" aria-labelledby="timeline-title">
+      <figure>
+        <Image src={duskArt} alt="Alma and Rosette search their unfamiliar surroundings during their arrival." widths={[480, 768, 1200]} sizes="(min-width: 53rem) 55vw, 90vw" quality={82} />
+        <figcaption>AI-assisted campaign artwork</figcaption>
+      </figure>
+      <div>
+        <h2 id="timeline-title">1836 <span aria-hidden="true">/</span><span class="sr-only">to</span> 2026</h2>
+        <p>In the novel and its archive, Alma and Rosette go from the Louisiana woods in 1836 to Baton Rouge in 2026. Nearly two centuries pass in an instant for the pair.</p>
+      </div>
+    </section>
+
+    <section id="collision" class="archive-entry" aria-labelledby="collision-title">
+      <h2 id="collision-title">The collision</h2>
+      <div>
+        <p>Alma and Rosette have never met. Each is fleeing separately when they run into each other in the Louisiana swamps. A white light flashes and turns electric blue. In that instant, the two disappear from 1836.</p>
+        <p>They land on a football field at Southern Louisiana College, surrounded by streetlights and buildings they have never seen.</p>
+      </div>
+    </section>
+
+    <figure class="archive-collision-art">
+      <Image src={fieldArt} alt="Alma and Rosette stand on the fifty-yard line of a football field at night." widths={[480, 768, 1200, 1600]} sizes="(min-width: 94rem) 84rem, 90vw" quality={81} loading="lazy" />
+      <figcaption>The arrival · AI-assisted campaign artwork</figcaption>
+    </figure>
+
+    <section id="magta" class="archive-entry" aria-labelledby="magta-title">
+      <h2 id="magta-title">MAGTA</h2>
+      <div>
+        <p>In the story, MAGTA is an ancient cosmic force with roots in West Africa. It can shift the Earth on its axis. The collision wakes it, leaving open the question of why these two lives became entangled with it.</p>
+        <dl class="archive-facts">
+          <div><dt>Origin</dt><dd>West Africa</dd></div>
+          <div><dt>First recorded event</dt><dd>Louisiana, 1836</dd></div>
+          <div><dt>Manifestation</dt><dd>White light turning into blue flame</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="alma" class="archive-character" aria-labelledby="alma-title">
+      <Image src={almaArt} alt="AI-assisted campaign portrait of Alma." widths={[320, 480, 700]} sizes="(min-width: 43rem) 32vw, 85vw" quality={82} loading="lazy" />
+      <div>
+        <h2 id="alma-title">Alma</h2>
+        <p>Put up for sale at Calhoun Manor, Alma breaks his restraints at the auction block and escapes into the swamps. He is still running when he meets Rosette.</p>
+        <p class="archive-character-note">Calhoun Manor · 1836</p>
+      </div>
+    </section>
+
+    <section id="rosette" class="archive-character" aria-labelledby="rosette-title">
+      <Image src={rosetteArt} alt="AI-assisted campaign portrait of Rosette." widths={[320, 480, 700]} sizes="(min-width: 43rem) 32vw, 85vw" quality={82} loading="lazy" />
+      <div>
+        <h2 id="rosette-title">Rosette</h2>
+        <p>Rosette is enslaved in the house at Boudreaux Plantation. After fighting off an attacker, she flees into the woods alone.</p>
+        <p>The archive leaves elements of Rosette’s past open, including how she is connected to the time shift.</p>
+        <p class="archive-character-note">Boudreaux Plantation · 1836</p>
+      </div>
+    </section>
+
+    <section id="sebastian" class="archive-entry" aria-labelledby="sebastian-title">
+      <h2 id="sebastian-title">Sebastian Carter</h2>
+      <p>A scholar at Southern Louisiana College, Sebastian takes the strangers seriously when others assume they are staging a prank. He and Professor Meyers start to investigate the details of their account.</p>
+    </section>
+
+    <div class="archive-paths">
+      <a class="screening-link" href="/production/#director">Meet the creator</a>
+      <a class="screening-link" href="/#book">Read the book</a>
+    </div>
+  </article>
+</CampaignLayout>

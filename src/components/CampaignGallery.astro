@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets";
+import woodsArt from "../assets/divine-screening-woods.png";
+import fieldArt from "../assets/divine-screening-field.png";
+import arrivalArt from "../assets/divine-screening-arrival.png";
+import reelStill from "../assets/divine-night-still.jpg";
+import teaserStill from "../assets/divine-reel-woods.jpg";
+import { reelVideo, teaserVideo } from "../content/production";
+
+const stills = [
+  { image: woodsArt, caption: "The Louisiana woods, 1836", alt: "Alma and Rosette run down a lane of live oaks in the early light." },
+  { image: fieldArt, caption: "The football field, present day", alt: "Alma and Rosette stand at midfield under the lights of an empty stadium." },
+  { image: arrivalArt, caption: "Baton Rouge after dark", alt: "Rosette holds Alma's arm as they look offscreen under the parking-lot lights." },
+];
+---
+
+<section id="gallery" class="shell screening-gallery" aria-labelledby="gallery-title">
+  <header class="screening-gallery-heading">
+    <h2 id="gallery-title">Clips &amp; stills</h2>
+    <a class="screening-link" href="/production/#chatsworth">The Chatsworth scene</a>
+  </header>
+
+  <div class="campaign-clips">
+    <a class="campaign-clip" href={reelVideo} data-play-reel>
+      <div class="campaign-clip-art">
+        <Image src={reelStill} alt="" widths={[480, 768, 1108]} sizes="(min-width: 43rem) 55vw, 90vw" loading="lazy" quality={84} />
+        <span class="clip-play-mark" aria-hidden="true"><span class="play-mark"></span></span>
+      </div>
+      <div class="clip-caption"><h3>First look</h3><span>1 min 11 sec</span></div>
+    </a>
+    <a class="campaign-clip" href={teaserVideo} data-play-reel="teaser">
+      <div class="campaign-clip-art">
+        <Image src={teaserStill} alt="" widths={[320, 480, 640]} sizes="(min-width: 43rem) 33vw, 90vw" loading="lazy" quality={84} />
+        <span class="clip-play-mark" aria-hidden="true"><span class="play-mark"></span></span>
+      </div>
+      <div class="clip-caption"><h3>The teaser</h3><span>24 sec · Silent</span></div>
+    </a>
+  </div>
+
+  <details class="campaign-stills">
+    <summary>Campaign artwork</summary>
+  <div id="stills-window" class="stills-window" tabindex="0" role="region" aria-label="Campaign artwork">
+    <ol class="stills-track">
+      {stills.map(({ image, caption, alt }) => (
+        <li>
+          <figure>
+            <Image
+              src={image}
+              alt={alt}
+              widths={[480, 768, 1200, 1600]}
+              sizes="(min-width: 94rem) 84rem, 90vw"
+              quality={81}
+              loading="lazy"
+            />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="stills-meta">
+    <p>AI-assisted campaign artwork</p>
+    <div class="stills-controls" hidden>
+      <button type="button" data-previous aria-label="Previous still" aria-controls="stills-window" aria-disabled="true">←</button>
+      <output data-still-count>1 of {stills.length}</output>
+      <button type="button" data-next aria-label="Next still" aria-controls="stills-window">→</button>
+    </div>
+  </div>
+  </details>
+
+  <a id="location" class="screening-link screening-production-link" href="/production/">Behind the series</a>
+</section>
+
+<script>
+  const viewport = document.querySelector<HTMLElement>("#stills-window");
+  const controls = document.querySelector<HTMLElement>(".stills-controls");
+  const previous = controls?.querySelector<HTMLButtonElement>("[data-previous]");
+  const next = controls?.querySelector<HTMLButtonElement>("[data-next]");
+  const count = controls?.querySelector<HTMLOutputElement>("[data-still-count]");
+  const total = viewport?.querySelectorAll("li").length ?? 0;
+
+  if (viewport && controls && previous && next && count && total > 1) {
+    let position = 0;
+
+    const update = () => {
+      if (!viewport.clientWidth) return;
+
+      const current = Math.min(total - 1, Math.max(0, Math.round(viewport.scrollLeft / viewport.clientWidth)));
+      if (current === position) return;
+
+      position = current;
+      count.value = `${position + 1} of ${total}`;
+      previous.setAttribute("aria-disabled", String(position === 0));
+      next.setAttribute("aria-disabled", String(position === total - 1));
+    };
+
+    const move = (direction: number) => {
+      const destination = Math.min(total - 1, Math.max(0, position + direction));
+      if (destination !== position) viewport.scrollTo({ left: destination * viewport.clientWidth });
+    };
+
+    previous.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    viewport.addEventListener("scroll", update, { passive: true });
+    viewport.closest("details")?.addEventListener("toggle", update);
+    viewport.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    });
+    update();
+    controls.hidden = false;
+  }
+</script>

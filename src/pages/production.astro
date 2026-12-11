@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import auctionStill from "../assets/divine-auction-still.png";
+import setPhoto from "../assets/divine-production-on-set.jpg";
+import CampaignLayout from "../components/CampaignLayout.astro";
+import { chatsworthPlayer, chatsworthReel } from "../content/production";
+
+const title = "Behind the Series | Divine Intervention: We Collide";
+const description = "An on-set look at Divine Intervention: We Collide, filmed at Chatsworth Plantation and the LSU Rural Life Museum in Louisiana.";
+---
+
+<CampaignLayout {title} {description} page="production">
+  <section class="shell screening-interior" aria-labelledby="production-title">
+    <header class="screening-interior-heading">
+      <h1 id="production-title">Behind the series</h1>
+      <p>The pilot was filmed at Chatsworth Plantation in St. Gabriel. The auction scene was filmed at the LSU Rural Life Museum in Baton Rouge.</p>
+    </header>
+
+    <div class="production-stills">
+      <figure class="production-crew">
+        <Image
+          src={setPhoto}
+          alt="Donna Butler discusses a scene with cast members on set."
+          widths={[400, 640, 960]}
+          sizes="(min-width: 94rem) 26rem, (min-width: 43rem) 28vw, 90vw"
+          quality={82}
+          priority
+        />
+        <figcaption><strong>Donna Butler on set</strong><span>Creator and director</span></figcaption>
+      </figure>
+      <figure class="production-scene">
+        <Image
+          src={auctionStill}
+          alt="A crowd in period clothing gathers at the auction scene."
+          widths={[400, 640, 880, 1125]}
+          sizes="(min-width: 94rem) 55rem, (min-width: 43rem) 54vw, 90vw"
+          quality={83}
+          loading="lazy"
+        />
+        <figcaption><strong>The auction scene</strong><span>LSU Rural Life Museum, Baton Rouge</span></figcaption>
+      </figure>
+    </div>
+
+    <section id="director" class="production-director" aria-labelledby="director-title">
+      <h2 id="director-title">From the director</h2>
+      <blockquote>
+        <p>“I felt a deep responsibility to give voice to women who endured, loved, and survived through extraordinary circumstances.”</p>
+      </blockquote>
+      <p class="production-director-credit">Donna “Sachi” Butler on telling Alma and Rosette’s story</p>
+    </section>
+
+    <section class="production-profile" aria-labelledby="profile-title">
+      <header><h2 id="profile-title">Donna “Sachi” Butler</h2></header>
+      <div>
+        <p>Butler wrote the novel <cite>Divine Intervention: We Collide</cite> and created and directed the screen adaptation. A Louisiana-based independent filmmaker, she founded Out of the Triangle Productions. Serial novels and daytime dramas helped shape her interest in telling stories over many episodes.</p>
+        <h3>Why she chose this story</h3>
+        <p>Butler connects Alma and Rosette’s journey to generations of women in Louisiana. Their choices let her explore what people carry from the past, including faith, family history, and the ways they learned to survive.</p>
+        <h3>What she hopes stays with audiences</h3>
+        <p>She hopes the story makes people think about the chance encounters that shape a life and the family roots that guide them through difficult times.</p>
+      </div>
+    </section>
+
+    <details id="chatsworth" class="production-clip">
+      <summary class="screening-play screening-clip">
+        <span class="play-mark" aria-hidden="true"></span>
+        <span>Watch the Chatsworth scene<span class="screening-clip-source">2 min 22 sec · Facebook video</span></span>
+      </summary>
+      <div class="production-clip-player"></div>
+      <template id="chatsworth-player">
+        <iframe src={chatsworthPlayer} title="Divine Intervention scene filmed at Chatsworth Plantation" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </template>
+      <a class="screening-link" href={chatsworthReel}>Open the original Facebook post</a>
+    </details>
+  </section>
+</CampaignLayout>
+
+<script>
+  const clip = document.querySelector<HTMLDetailsElement>("#chatsworth");
+  const clipPlayer = clip?.querySelector<HTMLElement>(".production-clip-player");
+  const playerTemplate = clip?.querySelector<HTMLTemplateElement>("#chatsworth-player");
+
+  if (clip && clipPlayer && playerTemplate) {
+    const updatePlayer = () => {
+      if (clip.open && !clipPlayer.firstChild) clipPlayer.append(playerTemplate.content.cloneNode(true));
+      if (!clip.open) clipPlayer.replaceChildren();
+    };
+
+    clip.addEventListener("toggle", updatePlayer);
+    updatePlayer();
+  }
+</script>

@@ -1,0 +1,92 @@
+[
+  {
+    "handle": "divine-intervention-we-collide",
+    "title": "Divine Intervention: We Collide",
+    "amount": 25,
+    "maxAmount": 25,
+    "image": "/shop/divine-intervention-we-collide.webp",
+    "width": 720,
+    "height": 658
+  },
+  {
+    "handle": "divine-intervention-snapback-hat",
+    "title": "Divine Intervention Snapback Hat",
+    "amount": 25,
+    "maxAmount": 25,
+    "image": "/shop/divine-intervention-snapback-hat.webp",
+    "width": 720,
+    "height": 720
+  },
+  {
+    "handle": "bubble-free-stickers",
+    "title": "Divine Intervention Bubble-free stickers",
+    "amount": 4,
+    "maxAmount": 8,
+    "image": "/shop/bubble-free-stickers.webp",
+    "width": 720,
+    "height": 720
+  },
+  {
+    "handle": "same-land-unisex-t-shirt-man",
+    "title": "Same Land Unisex T-Shirt (Man)",
+    "amount": 28,
+    "maxAmount": 28,
+    "image": "/shop/same-land-unisex-t-shirt-man.webp",
+    "width": 720,
+    "height": 720
+  },
+  {
+    "handle": "same-land-different-time-tee",
+    "title": "Same Land, Different Time tee",
+    "amount": 28,
+    "maxAmount": 28,
+    "image": "/shop/same-land-different-time-tee.webp",
+    "width": 720,
+    "height": 720
+  },
+  {
+    "handle": "history-endures-unisex-t-shirt",
+    "title": "History Endures Unisex T-Shirt",
+    "amount": 25,
+    "maxAmount": 25,
+    "image": "/shop/history-endures-unisex-t-shirt.webp",
+    "width": 720,
+    "height": 720
+  },
+  {
+    "handle": "celestial-magta-unisex-classic-tee",
+    "title": "Celestial MAGTA Unisex classic tee",
+    "amount": 25,
+    "maxAmount": 25,
+    "image": "/shop/celestial-magta-unisex-classic-tee.webp",
+    "width": 720,
+    "height": 720
+  },
+  {
+    "handle": "magta-unisex-t-shirt",
+    "title": "MAGTA Unisex T-Shirt",
+    "amount": 25,
+    "maxAmount": 25,
+    "image": "/shop/magta-unisex-t-shirt.webp",
+    "width": 720,
+    "height": 720
+  },
+  {
+    "handle": "collide-unisex-classic-tee",
+    "title": "Collide unisex classic tee",
+    "amount": 28,
+    "maxAmount": 28,
+    "image": "/shop/collide-unisex-classic-tee.webp",
+    "width": 720,
+    "height": 720
+  },
+  {
+    "handle": "divine-intervention-unisex-t-shirt",
+    "title": "Divine Intervention Unisex T-Shirt",
+    "amount": 25,
+    "maxAmount": 25,
+    "image": "/shop/divine-intervention-unisex-t-shirt.webp",
+    "width": 720,
+    "height": 720
+  }
+]

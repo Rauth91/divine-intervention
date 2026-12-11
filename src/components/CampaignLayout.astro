@@ -1,0 +1,56 @@
+---
+import "../styles/global.css";
+import "../styles/screening.css";
+import SeriesWordmark from "./SeriesWordmark.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  page?: "production" | "archive" | "shop";
+  noindex?: boolean;
+}
+
+const { title, description, page, noindex = false } = Astro.props;
+const home = page ? "/" : "";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c1115" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <slot name="head" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={page ? "/fonts/archivo-latin-weight.woff2" : "/fonts/archivo-latin-variable.woff2"} as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <title>{title}</title>
+  </head>
+  <body id="top" class:list={["screening", { "screening-interior-page": page }]}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="screening-header">
+      <nav class="shell screening-nav" aria-label="Main navigation">
+        {page && <a href="/">Home</a>}
+        {page !== "archive" && <a href={`${home}#story`}>Story</a>}
+        <a href={`${home}#gallery`}>Clips &amp; stills</a>
+        {page !== "production" && <a href="/production/">Production</a>}
+        {page !== "shop" && <a href="/shop/">Shop</a>}
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="shell screening-footer">
+      <a class="footer-wordmark" href="/" aria-label="Divine Intervention: We Collide home"><SeriesWordmark subtitle /></a>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <slot name="viewer" />
+  </body>
+</html>

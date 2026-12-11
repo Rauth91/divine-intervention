@@ -1,0 +1,118 @@
+---
+import { getImage, Image } from "astro:assets";
+import arrivalArt from "../assets/divine-screening-arrival.png";
+import bookCover from "../assets/divine-book-cover.png";
+import almaArt from "../assets/divine-alma-portrait.png";
+import rosetteArt from "../assets/divine-rosette-portrait.png";
+import CampaignLayout from "./CampaignLayout.astro";
+import CampaignGallery from "./CampaignGallery.astro";
+import FirstLook from "./FirstLook.astro";
+import SeriesWordmark from "./SeriesWordmark.astro";
+import TimeCrossing from "./TimeCrossing.astro";
+import { reelVideo, seriesFacebook } from "../content/production";
+
+interface Props {
+  noindex?: boolean;
+}
+
+const { noindex = false } = Astro.props;
+const title = "Divine Intervention: We Collide";
+const description = "Alma and Rosette flee enslavement in 1836 Louisiana. A flash of blue light leaves them on a football field in present-day Baton Rouge.";
+const hero = await getImage({
+  src: arrivalArt,
+  widths: [640, 960, 1440, 1774],
+  sizes: "(min-width: 120rem) 120rem, 100vw",
+  quality: 81,
+});
+---
+
+<CampaignLayout {title} {description} {noindex}>
+  <link slot="head" rel="preload" as="image" imagesrcset={hero.srcSet.attribute} imagesizes={hero.attributes.sizes} fetchpriority="high" />
+  <section id="watch" class="screening-hero" aria-labelledby="screening-title">
+    <div class="screening-hero-art">
+      <img
+        {...hero.attributes}
+        src={hero.src}
+        srcset={hero.srcSet.attribute}
+        alt="AI-assisted campaign artwork of Alma and Rosette under parking-lot lights at night."
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="shell screening-title-card">
+      <h1 id="screening-title" aria-label="Divine Intervention: We Collide">
+        <SeriesWordmark subtitle />
+      </h1>
+      <a class="screening-play" href={reelVideo} data-play-reel>
+        <span class="play-mark" aria-hidden="true"></span>
+        Watch the first look
+      </a>
+    </div>
+  </section>
+
+  <section id="story" class="screening-story" aria-labelledby="screening-story-title">
+    <div class="shell screening-story-copy">
+      <h2 id="screening-story-title">The story</h2>
+      <p>{description}</p>
+    </div>
+    <TimeCrossing />
+  </section>
+
+  <section id="characters" class="shell screening-characters" aria-labelledby="characters-title">
+    <h2 id="characters-title">Alma &amp; Rosette</h2>
+    <div class="character-pair">
+      <article>
+        <a href="/archive/#alma" class="character-image-link" aria-label="Explore Alma’s character profile">
+          <Image src={almaArt} alt="AI-assisted campaign portrait of Alma looking to his right at night." widths={[320, 480, 700, 960]} sizes="(min-width: 60rem) 27rem, 45vw" quality={83} loading="lazy" />
+          <h3>Alma</h3>
+        </a>
+        <p>He breaks his restraints and escapes into the Louisiana swamps.</p>
+      </article>
+      <article>
+        <a href="/archive/#rosette" class="character-image-link" aria-label="Explore Rosette’s character profile">
+          <Image src={rosetteArt} alt="AI-assisted campaign portrait of Rosette with reddish-brown curls looking offscreen." widths={[320, 480, 700, 960]} sizes="(min-width: 60rem) 27rem, 45vw" quality={83} loading="lazy" />
+          <h3>Rosette</h3>
+        </a>
+        <p>She flees Boudreaux Plantation. Her past holds clues to the crossing.</p>
+      </article>
+    </div>
+    <div class="character-paths">
+      <span>AI-assisted campaign artwork</span>
+      <a class="screening-link" href="/archive/">Explore the story archive</a>
+    </div>
+  </section>
+
+  <CampaignGallery />
+
+  <section id="book" class="shell screening-book" aria-labelledby="screening-book-title">
+    <Image
+      class="screening-book-cover"
+      src={bookCover}
+      widths={[352, 640, 832]}
+      sizes="(min-width: 43rem) 22rem, 85vw"
+      quality={82}
+      alt="The official We Collide book cover, with a black-and-white photograph of a wooden walkway."
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="screening-book-copy">
+      <h2 id="screening-book-title">Read We Collide</h2>
+      <p>Alma and Rosette flee into the Louisiana woods in 1836. When they collide, an ancient force wakes and carries them into 2026. At Southern Louisiana College, they face a world that has changed in ways neither could imagine.</p>
+      <dl class="screening-book-details">
+        <div><dt>Author</dt><dd>Donna “Sachi” Butler</dd></div>
+        <div><dt>Edition</dt><dd>Signed paperback</dd></div>
+        <div><dt>ISBN-13</dt><dd>979-8783568688</dd></div>
+      </dl>
+      <a class="screening-play" href="/shop/#divine-intervention-we-collide">Get a signed copy</a>
+      <a class="screening-link book-shop-link" href="/shop/">Explore official merchandise</a>
+    </div>
+  </section>
+
+  <section id="updates" class="shell screening-updates" aria-labelledby="screening-updates-title">
+    <h2 id="screening-updates-title">Series updates</h2>
+    <a class="screening-link" href={seriesFacebook}>Follow the series on Facebook</a>
+  </section>
+
+  <FirstLook slot="viewer" />
+</CampaignLayout>

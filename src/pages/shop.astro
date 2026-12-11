@@ -1,0 +1,64 @@
+---
+import CampaignLayout from "../components/CampaignLayout.astro";
+import catalog from "../content/shop-catalog.json";
+import "../styles/shop.css";
+
+const title = "The Shop | Divine Intervention: We Collide";
+const description = "The signed We Collide paperback and official Divine Collide merchandise.";
+const format = (amount: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
+---
+
+<CampaignLayout {title} {description} page="shop">
+  <link slot="head" rel="preload" as="image" imagesrcset="/shop/divine-intervention-we-collide-480.webp 480w, /shop/divine-intervention-we-collide-640.webp 640w, /shop/divine-intervention-we-collide.webp 720w" imagesizes="(min-width: 43rem) 24rem, 90vw" fetchpriority="high" />
+  <section class="shell screening-interior shop-page" aria-labelledby="shop-title">
+    <header class="screening-interior-heading shop-heading">
+      <div><h1 id="shop-title">The shop</h1><p>The signed novel and official Divine Collide merchandise.</p></div>
+      <div class="shop-bag-space"><button type="button" class="screening-play shop-bag-open" data-open-bag hidden>Bag <span data-bag-count>0</span></button></div>
+    </header>
+    <p class="shop-status" data-shop-status role="status"></p>
+
+    <div class="shop-inventory">
+      {catalog.map((product, i) => (
+        <article id={product.handle} class:list={["shop-product", { "shop-featured": i === 0 }]} data-shop-product={product.handle}>
+          <img class="shop-product-image" src={product.image} srcset={i === 0 ? "/shop/divine-intervention-we-collide-480.webp 480w, /shop/divine-intervention-we-collide-640.webp 640w, /shop/divine-intervention-we-collide.webp 720w" : undefined} sizes={i === 0 ? "(min-width: 43rem) 24rem, 90vw" : undefined} alt={product.title} width={product.width} height={product.height} loading={i === 0 ? "eager" : "lazy"} decoding={i === 0 ? "sync" : "async"} fetchpriority={i === 0 ? "high" : "low"} />
+          <div class="shop-product-info">
+            {i === 0 && <span class="shop-edition">Signed paperback</span>}
+            <h2>{product.title}</h2>
+            {i === 0 && <p class="shop-book-author">Donna “Sachi” Butler</p>}
+            <p class="shop-price" data-shop-price>{product.amount !== product.maxAmount ? "From " : ""}{format(product.amount)}</p>
+            <div class="shop-product-actions">
+              <form class="shop-product-form" data-shop-form hidden>
+                <label data-variant-label>
+                  <span>Options</span>
+                  <select name="variant" aria-label={`Options for ${product.title}`}></select>
+                </label>
+                <button class="screening-play" type="submit">Add to bag</button>
+              </form>
+              <a class="screening-link" data-shop-fallback href={`https://divinecollide.com/products/${product.handle}`}>View product on Shopify</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <dialog class="shop-bag-dialog" id="shop-bag" aria-labelledby="bag-title" slot="viewer">
+    <div class="viewer-heading">
+      <h2 id="bag-title">Your bag</h2>
+      <form method="dialog"><button type="submit" class="viewer-close" autofocus>Close</button></form>
+    </div>
+    <p data-bag-empty>Your bag is empty.</p>
+    <ul class="bag-lines" data-bag-lines></ul>
+    <div class="bag-summary" data-bag-summary hidden>
+      <p><span>Subtotal</span><strong data-bag-total></strong></p>
+      <p class="bag-note">Shipping and taxes are calculated by Shopify at checkout.</p>
+      <button class="screening-play" type="button" data-checkout>Continue to checkout</button>
+    </div>
+    <p class="bag-status" data-bag-status role="status"></p>
+    <a class="screening-link" data-checkout-fallback href="https://divinecollide.com/collections/all" hidden>Open the official Shopify store</a>
+  </dialog>
+</CampaignLayout>
+
+<script>
+  import "../scripts/shop";
+</script>
